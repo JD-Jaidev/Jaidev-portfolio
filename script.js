@@ -451,7 +451,7 @@ function renderProjects(items) {
     container.innerHTML = filtered.map(p => `
         <div class="project-card group" data-tilt>
             <div class="project-img-wrapper">
-                <img src="${p.img}" alt="${p.title}" loading="lazy">
+                <img src="${p.img}" alt="${p.title}" decoding="async">
                 <div class="project-overlay">
                     <div class="flex flex-wrap gap-1.5">
                         ${p.tags.map(t => `<span class="tag-badge">${t}</span>`).join("")}
