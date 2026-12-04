@@ -21,6 +21,7 @@
     <!-- Tailwind CSS for utility scaffolding -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css?v=4.5">
+    <link rel="stylesheet" href="store.css">
     <link rel="icon" href="https://emojifavicons.com/directhit">
 </head>
 
@@ -429,6 +430,131 @@
             <div class="absolute bottom-10 right-5 w-80 h-80 bg-[#9E6752]/10 rounded-full blur-[130px] pointer-events-none"></div>
         </section>
 
+
+
+
+        
+        <!-- ========================================================================================================= -->
+        <!-- Digital Product Section (DSA Practice Blueprint - Modular Razorpay Store) -->
+        <!-- ========================================================================================================= -->
+        <!--
+        <section id="dsa-blueprint" class="dsa-store-section py-24 px-4 sm:px-6 relative overflow-hidden">
+            <div class="max-w-5xl mx-auto relative z-10">
+                <div class="text-center mb-12">
+                    <span class="text-[#FED7A5] text-xs font-bold tracking-[0.2em] uppercase px-3 py-1 rounded-full bg-[#534145] border border-[#FED7A5]/25 inline-block">
+                        Digital Resource
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black mt-4">
+                        DSA Practice <span class="text-gradient">Blueprint</span>
+                    </h2>
+                    <p class="text-[#c4c6bd] mt-3 max-w-2xl mx-auto text-sm sm:text-base md:text-lg">
+                        A structured, topic-by-topic LeetCode roadmap built to take you from core fundamentals to interview-ready problem solving.
+                    </p>
+                </div>
+
+                <div class="dsa-store-card p-6 sm:p-8 md:p-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        Left Column: Product Overview & Sample Preview
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="flex flex-wrap items-center justify-between gap-4">
+                                <div>
+                                    <span class="text-xs font-mono uppercase tracking-wider text-[#8E9185]">Digital PDF Edition</span>
+                                    <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">DSA Practice Blueprint</h3>
+                                </div>
+                                <div class="dsa-price-badge">
+                                    <span class="dsa-price-amount">₹49</span>
+                                    <span class="dsa-price-meta">One-time • INR</span>
+                                </div>
+                            </div>
+
+                            <p class="text-sm sm:text-base text-[#C4C6BD] leading-relaxed">
+                                A curated collection of LeetCode practice problems organized by <strong class="text-white">Data Structures &amp; Algorithms topics</strong>, individual concepts, <strong class="text-white">Easy, Medium, and Hard</strong> difficulty tiers, and a step-by-step problem-solving progression.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2">
+                                <span class="dsa-feature-chip"><i class="fas fa-sitemap"></i> Topic-Wise Organization</span>
+                                <span class="dsa-feature-chip"><i class="fas fa-layer-group"></i> Easy • Medium • Hard</span>
+                                <span class="dsa-feature-chip"><i class="fas fa-route"></i> Structured Progression</span>
+                                <span class="dsa-feature-chip"><i class="fas fa-file-pdf"></i> Instant PDF + Email Receipt</span>
+                            </div>
+                        </div>
+
+                        Right Column: Email Collection, Razorpay Checkout & Results
+                        <div class="lg:col-span-5 bg-[#20212B] border border-white/10 rounded-2xl p-5 sm:p-6 space-y-5">
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <h4 class="text-lg font-bold text-white">Instant Checkout</h4>
+                                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#2D4354] text-[#FED7A5] border border-[#FED7A5]/25">
+                                        Test Mode
+                                    </span>
+                                </div>
+                                <p class="text-xs text-[#8E9185]">
+                                    Enter your email to receive your PDF download and purchase receipt.
+                                </p>
+                            </div>
+
+                            <form id="dsa-checkout-form" class="space-y-4" novalidate>
+                                <div>
+                                    <label for="dsa-buyer-email" class="block text-xs font-semibold text-[#c4c6bd] uppercase tracking-wider mb-2">
+                                        Your Email Address
+                                    </label>
+                                    <input
+                                        type="email"
+                                        id="dsa-buyer-email"
+                                        name="customer_email"
+                                        required
+                                        autocomplete="email"
+                                        placeholder="you@example.com"
+                                        class="form-input"
+                                    />
+                                </div>
+
+                                <div id="dsa-form-error" class="hidden text-xs text-[#f87171] bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2"></div>
+
+                                <button type="submit" id="dsa-buy-btn" class="dsa-buy-btn">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Buy Now — ₹49</span>
+                                </button>
+                            </form>
+
+                            <div class="flex items-center justify-between text-[11px] text-[#8E9185] pt-1 border-t border-white/5">
+                                <span><i class="fas fa-shield-alt mr-1 text-[#FED7A5]"></i>Secured by Razorpay</span>
+                                <span>UPI • Cards • NetBanking</span>
+                            </div>
+
+                            Dynamic Payment Result Area (Success / Failure / Cancelled)
+                            <div id="dsa-payment-result" class="hidden"></div>
+
+                            Expired Link / Re-download Recovery
+                            <div class="pt-2 border-t border-white/5">
+                                <button type="button" id="dsa-recover-toggle" class="text-xs text-[#C4C6BD] hover:text-[#FED7A5] transition-colors flex items-center gap-1.5">
+                                    <i class="fas fa-key text-[11px] text-[#FED7A5]"></i>
+                                    <span>Already purchased? Refresh expired PDF link</span>
+                                </button>
+                                <div id="dsa-recover-panel" class="hidden mt-3 p-3.5 rounded-xl bg-[#181922] border border-white/10 space-y-3">
+                                    <form id="dsa-recover-form" class="space-y-2.5">
+                                        <input type="email" id="dsa-recover-email" placeholder="Purchase email" class="form-input !py-2 !text-xs" required />
+                                        <input type="text" id="dsa-recover-order" placeholder="Razorpay Order ID (order_...)" class="form-input !py-2 !text-xs font-mono" required />
+                                        <input type="text" id="dsa-recover-payment" placeholder="Razorpay Payment ID (pay_...)" class="form-input !py-2 !text-xs font-mono" required />
+                                        <button type="submit" class="hero-btn hero-btn-secondary w-full !py-2 text-xs justify-center">
+                                            <i class="fas fa-download mr-1.5 text-[#FED7A5]"></i>
+                                            <span>Verify &amp; Download PDF</span>
+                                        </button>
+                                    </form>
+                                    <p id="dsa-recover-status" class="text-xs"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+
+
+
+
+
         <!-- ========================================================================================================= -->
         <!-- Contact Section -->
         <!-- ========================================================================================================= -->
@@ -556,6 +682,11 @@
 
     <!-- Application Script -->
     <script src="script.js"></script>
+
+    <!-- Razorpay Checkout & Modular Digital Product Store -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="store-config.js"></script>
+    <script src="store.js"></script>
 </body>
 
 </html>
